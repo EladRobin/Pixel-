@@ -5,162 +5,181 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pixel</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--text:#1d2430;--muted:#6a7485;--line:#e1e5ec;--ok:#1f9d55;--okbg:#e3f6ea;--off:#d64545;--offbg:#fbe7e7;--accent:#2563eb;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151b;--card:#1c212b;--text:#e8ecf3;--muted:#98a2b3;--line:#2e3542;--ok:#4cc27c;--okbg:#17352436;--off:#ef7a7a;--offbg:#3a1d1d;--accent:#6b9bff;color-scheme:dark}}
+:root{--bg:#f5f6f8;--card:#fff;--text:#1d2430;--muted:#6a7485;--line:#e1e5ec;--ok:#1f9d55;--okbg:#e3f6ea;--off:#d64545;--offbg:#fbe7e7;--accent:#2563eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151b;--card:#1c212b;--text:#e8ecf3;--muted:#98a2b3;--line:#2e3542;--ok:#4cc27c;--okbg:#17352436;--off:#ef7a7a;--offbg:#3a1d1d;--accent:#6b9bff;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#12151b;--card:#1c212b;--text:#e8ecf3;--muted:#98a2b3;--line:#2e3542;--ok:#4cc27c;--okbg:#17352436;--off:#ef7a7a;--offbg:#3a1d1d;--accent:#6b9bff;color-scheme:dark}
-html{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100%}
-main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-h1{font-size:1.5rem;margin:0}
-.sum{display:flex;gap:10px;flex-wrap:wrap}
-.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem}
-.pill b{font-size:1.05rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.name{font-weight:700;font-size:1.1rem}
-.cnt{color:var(--muted);font-size:.9rem}
-.cnt b{color:var(--ok);font-size:1.3rem}
-.cnt.zero b{color:var(--off)}
-.pcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.pc{width:38px;height:34px;border-radius:8px;border:1.5px solid var(--ok);background:var(--okbg);color:var(--ok);font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0}
-.pc.off{border-color:var(--off);background:var(--offbg);color:var(--off);text-decoration:line-through}
-.edit .pc{cursor:pointer}
-.legend{display:flex;gap:14px;color:var(--muted);font-size:.85rem;margin:0 0 14px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}
-button{font:inherit;cursor:pointer}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:5px 10px;font-size:.85rem}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.danger{color:var(--off)}
-.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
-.msg{color:var(--muted);text-align:center;padding:40px 0}
-input{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-.add{display:flex;gap:8px;margin-bottom:16px}
-.stamp{color:var(--muted);font-size:.8rem;margin-top:16px;text-align:center}
+*{box-sizing:border-box}html{height:100%}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100%}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}h1{font-size:1.5rem;margin:0}.sum{display:flex;gap:10px;flex-wrap:wrap}.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem}.pill b{font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.name{font-weight:700;font-size:1.1rem}.cnt{color:var(--muted);font-size:.9rem}.cnt b{color:var(--ok);font-size:1.3rem}.cnt.zero b{color:var(--off)}.pcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.pc{width:38px;height:34px;border-radius:8px;border:1.5px solid var(--ok);background:var(--okbg);color:var(--ok);font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0}.pc.off{border-color:var(--off);background:var(--offbg);color:var(--off);text-decoration:line-through}.edit .pc{cursor:pointer}.legend{display:flex;gap:14px;color:var(--muted);font-size:.85rem;margin:0 0 14px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}button{font:inherit;cursor:pointer}.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:6px 11px;font-size:.85rem}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.danger{color:var(--off)}.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.msg{color:var(--muted);text-align:center;padding:40px 0}input{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}.add,.login{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.login{align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.login input{flex:1}.hint{font-size:.85rem;color:var(--muted);margin:0 0 14px}.stamp{color:var(--muted);font-size:.8rem;margin-top:16px;text-align:center}.status{font-size:.9rem;color:var(--muted);margin:0 0 12px}.status.error{color:var(--off)}
 </style>
 </head>
 <body>
 <main>
-  <header>
-    <div><h1 dir="ltr">Pixel</h1><div style="color:var(--muted);font-size:.95rem;margin-top:2px">עמדות מחשב בכיתות: מי חי ומי כבר לא</div></div>
-    <div class="sum" id="sum"></div>
-  </header>
-  <p class="legend"><span><i class="dot" style="background:var(--ok)"></i>עמדה פעילה</span><span><i class="dot" style="background:var(--off)"></i>עמדה לא פעילה</span></p>
-  <div id="adminbar"></div>
-  <div class="grid" id="grid"><div class="msg">טוען נתונים…</div></div>
-  <p class="stamp" id="stamp"></p>
+<header>
+<div><h1 dir="ltr">Pixel</h1><div style="color:var(--muted);font-size:.95rem;margin-top:2px">עמדות מחשב בכיתות: מי חי ומי כבר לא</div></div>
+<div class="sum" id="sum"></div>
+</header>
+<p class="legend"><span><i class="dot" style="background:var(--ok)"></i>עמדה פעילה</span><span><i class="dot" style="background:var(--off)"></i>עמדה לא פעילה</span></p>
+<div id="authbar"></div><div id="adminbar"></div><p id="status" class="status" aria-live="polite"></p>
+<div class="grid" id="grid"><div class="msg">מתחבר למסד הנתונים…</div></div>
+<p class="stamp" id="stamp"></p>
 </main>
-<script>
-(function(){
-  var rooms = [], db = null, canEdit = false, col = null;
-  var grid = document.getElementById('grid');
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
 
-  function el(tag, cls, text){
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text !== undefined) e.textContent = text;
-    return e;
-  }
-  function save(room, pcs){
-    return col.doc(room.id).update({pcs: pcs}).catch(function(e){ console.error(e); });
-  }
+const SUPABASE_URL = 'https://jpotswkuyrgjkzlmiwer.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_q6jgKChJ93RvuVrrXed2Gw_0uSiL3UF';
+const OWNER_EMAIL = '1005340030@ort.edu.gov.il';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-  function render(){
-    var total = 0, active = 0;
-    rooms.forEach(function(r){ total += r.pcs.length; active += r.pcs.filter(Boolean).length; });
-    var sum = document.getElementById('sum');
-    sum.textContent = '';
-    [['כיתות', rooms.length], ['סה״כ עמדות', total], ['פעילות', active], ['לא פעילות', total - active]].forEach(function(p){
-      var d = el('div', 'pill'); d.appendChild(document.createTextNode(p[0] + ': '));
-      d.appendChild(el('b', '', String(p[1]))); sum.appendChild(d);
+let rooms = [];
+let currentUser = null;
+let canEdit = false;
+let channel = null;
+const grid = document.getElementById('grid');
+const statusEl = document.getElementById('status');
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function setStatus(message = '', error = false) {
+  statusEl.textContent = message;
+  statusEl.className = error ? 'status error' : 'status';
+}
+function showError(error, fallback) {
+  console.error(error);
+  setStatus(fallback || error?.message || 'אירעה שגיאה. נסה שוב.', true);
+}
+async function save(room, pcs) {
+  const { error } = await supabase.from('rooms').update({ pcs }).eq('id', room.id);
+  if (error) showError(error, 'לא ניתן לשמור את השינוי.');
+}
+function render() {
+  let total = 0, active = 0;
+  rooms.forEach(r => { total += r.pcs.length; active += r.pcs.filter(Boolean).length; });
+  const sum = document.getElementById('sum');
+  sum.textContent = '';
+  [['כיתות', rooms.length], ['סה״כ עמדות', total], ['פעילות', active], ['לא פעילות', total - active]].forEach(p => {
+    const d = el('div', 'pill');
+    d.append(document.createTextNode(p[0] + ': '), el('b', '', String(p[1])));
+    sum.appendChild(d);
+  });
+  grid.textContent = '';
+  if (!rooms.length) {
+    grid.appendChild(el('div', 'msg', canEdit ? 'עוד אין כיתות. הוסף כיתה ראשונה למעלה.' : 'עוד לא הוגדרו כיתות.'));
+    return;
+  }
+  rooms.forEach(r => {
+    const act = r.pcs.filter(Boolean).length;
+    const card = el('div', 'card' + (canEdit ? ' edit' : ''));
+    const top = el('div', 'top');
+    top.appendChild(el('span', 'name', r.name));
+    const count = el('span', 'cnt' + (act === 0 ? ' zero' : ''));
+    count.append(el('b', '', String(act)), document.createTextNode(' מתוך ' + r.pcs.length + ' פעילות'));
+    top.appendChild(count); card.appendChild(top);
+    const box = el('div', 'pcs');
+    r.pcs.forEach((on, i) => {
+      const b = el('button', 'pc' + (on ? '' : ' off'), String(i + 1));
+      b.type = 'button'; b.title = on ? 'פעילה' : 'לא פעילה';
+      if (canEdit) b.onclick = () => { const next = r.pcs.slice(); next[i] = !next[i]; save(r, next); };
+      else b.style.cursor = 'default';
+      box.appendChild(b);
     });
-
-    grid.textContent = '';
-    if (!rooms.length){
-      grid.appendChild(el('div', 'msg', canEdit ? 'עוד אין כיתות. הוסיפו כיתה ראשונה למעלה.' : 'עוד לא הוגדרו כיתות.'));
-      return;
+    card.appendChild(box);
+    if (canEdit) {
+      const tools = el('div', 'tools');
+      const plus = el('button', 'btn', '+ עמדה'); plus.type = 'button';
+      plus.onclick = () => save(r, r.pcs.concat([true]));
+      const minus = el('button', 'btn', '− עמדה'); minus.type = 'button';
+      minus.onclick = () => { if (r.pcs.length) save(r, r.pcs.slice(0, -1)); };
+      const del = el('button', 'btn danger', 'מחק כיתה'); del.type = 'button';
+      del.onclick = async () => {
+        if (!confirm('למחוק את ' + r.name + ' ואת כל העמדות שבה?')) return;
+        const { error } = await supabase.from('rooms').delete().eq('id', r.id);
+        if (error) showError(error, 'לא ניתן למחוק את הכיתה.');
+      };
+      tools.append(plus, minus, del); card.appendChild(tools);
     }
-    rooms.forEach(function(r){
-      var act = r.pcs.filter(Boolean).length;
-      var card = el('div', 'card' + (canEdit ? ' edit' : ''));
-      var top = el('div', 'top');
-      top.appendChild(el('span', 'name', r.name));
-      var c = el('span', 'cnt' + (act === 0 ? ' zero' : ''));
-      c.appendChild(el('b', '', String(act)));
-      c.appendChild(document.createTextNode(' מתוך ' + r.pcs.length + ' פעילות'));
-      top.appendChild(c);
-      card.appendChild(top);
-      var box = el('div', 'pcs');
-      r.pcs.forEach(function(on, i){
-        var b = el('button', 'pc' + (on ? '' : ' off'), String(i + 1));
-        b.type = 'button';
-        b.title = on ? 'פעילה' : 'לא פעילה';
-        if (canEdit){
-          b.onclick = function(){ var n = r.pcs.slice(); n[i] = !n[i]; save(r, n); };
-        } else { b.style.cursor = 'default'; }
-        box.appendChild(b);
+    grid.appendChild(card);
+  });
+  document.getElementById('stamp').textContent = 'עודכן לאחרונה: ' + new Date().toLocaleTimeString('he-IL');
+}
+function buildAuth() {
+  const bar = document.getElementById('authbar');
+  bar.textContent = '';
+  const wrap = el('div', 'login');
+  if (canEdit) {
+    wrap.appendChild(el('span', '', 'מחובר כמנהל: ' + OWNER_EMAIL));
+    const logout = el('button', 'btn', 'התנתק'); logout.type = 'button';
+    logout.onclick = async () => { const { error } = await supabase.auth.signOut(); if (error) showError(error); };
+    wrap.appendChild(logout);
+  } else {
+    wrap.appendChild(el('span', '', currentUser ? 'מחובר במצב צפייה בלבד.' : 'התחברות למנהל המערכת'));
+    const email = el('input'); email.type = 'email'; email.value = OWNER_EMAIL; email.readOnly = true; email.setAttribute('aria-label', 'כתובת דוא״ל');
+    const login = el('button', 'btn primary', 'שלח קישור התחברות'); login.type = 'button';
+    login.onclick = async () => {
+      login.disabled = true; setStatus('שולח קישור התחברות לדוא״ל…');
+      const { error } = await supabase.auth.signInWithOtp({
+        email: OWNER_EMAIL,
+        options: { emailRedirectTo: window.location.href, shouldCreateUser: true }
       });
-      card.appendChild(box);
-      if (canEdit){
-        var t = el('div', 'tools');
-        var plus = el('button', 'btn', '+ עמדה'); plus.type = 'button';
-        plus.onclick = function(){ save(r, r.pcs.concat([true])); };
-        var minus = el('button', 'btn', '− עמדה'); minus.type = 'button';
-        minus.onclick = function(){ if (r.pcs.length) save(r, r.pcs.slice(0, -1)); };
-        var del = el('button', 'btn danger', 'מחק כיתה'); del.type = 'button';
-        del.onclick = function(){ if (confirm('למחוק את ' + r.name + '?')) col.doc(r.id).delete(); };
-        t.appendChild(plus); t.appendChild(minus); t.appendChild(del);
-        card.appendChild(t);
-      }
-      grid.appendChild(card);
-    });
-    document.getElementById('stamp').textContent = 'עודכן לאחרונה: ' + new Date().toLocaleTimeString('he-IL');
-  }
-
-  function buildAdmin(){
-    var bar = document.getElementById('adminbar');
-    bar.textContent = '';
-    if (!canEdit) return;
-    var f = el('div', 'add');
-    var name = el('input'); name.placeholder = 'שם כיתה (למשל: כיתה 12)'; name.style.flex = '1';
-    var num = el('input'); num.type = 'number'; num.min = '0'; num.max = '60'; num.value = '10'; num.style.width = '80px'; num.title = 'מספר עמדות';
-    var add = el('button', 'btn primary', 'הוסף כיתה'); add.type = 'button';
-    add.onclick = function(){
-      var n = name.value.trim(); if (!n) return;
-      var k = Math.max(0, Math.min(60, parseInt(num.value, 10) || 0));
-      var pcs = []; for (var i = 0; i < k; i++) pcs.push(true);
-      col.doc('r' + Date.now()).set({name: n, pcs: pcs, created: Date.now()}).then(function(){ name.value = ''; }).catch(function(e){ console.error(e); });
+      login.disabled = false;
+      if (error) showError(error, 'שליחת קישור ההתחברות נכשלה.');
+      else setStatus('נשלח קישור התחברות לתיבת הדוא״ל. פתח אותו באותו דפדפן.');
     };
-    f.appendChild(name); f.appendChild(num); f.appendChild(add);
-    bar.appendChild(f);
+    wrap.append(email, login);
+    if (currentUser) {
+      const logout = el('button', 'btn', 'התנתק'); logout.type = 'button';
+      logout.onclick = async () => { const { error } = await supabase.auth.signOut(); if (error) showError(error); };
+      wrap.appendChild(logout);
+    }
   }
-
-  function start(){
-    var timer = setTimeout(function(){
-      if (!db) grid.textContent = 'לא ניתן לטעון נתונים כרגע. נסו לרענן את הדף.';
-    }, 10000);
-    Promise.all([claude.use('db'), claude.use('user')]).then(function(res){
-      db = res[0]; var user = res[1];
-      clearTimeout(timer);
-      if (!db){ grid.textContent = ''; grid.appendChild(el('div', 'msg', 'צריך להיכנס לחשבון כדי לראות את הנתונים.')); return; }
-      return (user ? user.canEdit() : Promise.resolve(false)).catch(function(){ return false; }).then(function(ce){
-        canEdit = !!ce;
-        col = db.collection('rooms');
-        buildAdmin();
-        col.onSnapshot(function(snap){
-          rooms = snap.docs.map(function(d){
-            var x = d.data() || {};
-            return {id: d.id, name: String(x.name || d.id), pcs: Array.isArray(x.pcs) ? x.pcs.map(Boolean) : [], created: x.created || 0};
-          }).sort(function(a, b){ return a.name.localeCompare(b.name, 'he', {numeric: true}); });
-          render();
-        }, function(e){ console.error(e); grid.textContent = 'שגיאה בטעינת הנתונים.'; });
-      });
-    }).catch(function(e){ console.error(e); grid.textContent = 'שגיאה בטעינת הדף.'; });
+  bar.appendChild(wrap);
+}
+function buildAdmin() {
+  const bar = document.getElementById('adminbar');
+  bar.textContent = '';
+  if (!canEdit) return;
+  const form = el('div', 'add');
+  const name = el('input'); name.placeholder = 'שם כיתה (למשל: כיתה 12)'; name.style.flex = '1';
+  const num = el('input'); num.type = 'number'; num.min = '0'; num.max = '60'; num.value = '10'; num.style.width = '90px'; num.title = 'מספר עמדות';
+  const add = el('button', 'btn primary', 'הוסף כיתה'); add.type = 'button';
+  add.onclick = async () => {
+    const roomName = name.value.trim(); if (!roomName) { name.focus(); return; }
+    const count = Math.max(0, Math.min(60, parseInt(num.value, 10) || 0));
+    const pcs = Array.from({ length: count }, () => true);
+    const { error } = await supabase.from('rooms').insert({ id: 'r' + Date.now(), name: roomName, pcs });
+    if (error) showError(error, 'לא ניתן להוסיף את הכיתה.');
+    else { name.value = ''; setStatus('הכיתה נוספה.'); }
+  };
+  form.append(name, num, add); bar.appendChild(form);
+}
+async function loadRooms() {
+  const { data, error } = await supabase.from('rooms').select('id,name,pcs,created_at');
+  if (error) { showError(error, 'לא ניתן לטעון נתונים. בדוק את הגדרות Supabase.'); grid.textContent = 'שגיאה בטעינת הנתונים.'; return; }
+  rooms = (data || []).map(x => ({ id: x.id, name: String(x.name || x.id), pcs: Array.isArray(x.pcs) ? x.pcs.map(Boolean) : [] }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'he', { numeric: true }));
+  render();
+}
+async function applyUser(session) {
+  currentUser = session?.user || null;
+  canEdit = (currentUser?.email || '').toLowerCase() === OWNER_EMAIL;
+  buildAuth(); buildAdmin();
+  if (!channel) {
+    channel = supabase.channel('pixel-rooms-changes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'rooms' }, () => loadRooms())
+      .subscribe();
   }
-  if (window.claude && claude.use) start(); else grid.textContent = 'הדף דורש הרצה בתוך Claude.';
-})();
+  await loadRooms();
+}
+supabase.auth.onAuthStateChange((_event, session) => {
+  queueMicrotask(() => applyUser(session));
+});
+const { data: { session } } = await supabase.auth.getSession();
+await applyUser(session);
 </script>
 </body>
 </html>
