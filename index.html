@@ -111,31 +111,104 @@ function buildAuth() {
   const bar = document.getElementById('authbar');
   bar.textContent = '';
   const wrap = el('div', 'login');
+
   if (canEdit) {
     wrap.appendChild(el('span', '', 'מחובר כמנהל: ' + OWNER_EMAIL));
+    const pin = el('input');
+    pin.type = 'password';
+    pin.inputMode = 'numeric';
+    pin.autocomplete = 'new-password';
+    pin.placeholder = 'PIN חדש – 10 ספרות';
+    pin.maxLength = 10;
+    pin.setAttribute('aria-label', 'PIN חדש');
+    const confirmPin = el('input');
+    confirmPin.type = 'password';
+    confirmPin.inputMode = 'numeric';
+    confirmPin.autocomplete = 'new-password';
+    confirmPin.placeholder = 'אימות PIN';
+    confirmPin.maxLength = 10;
+    confirmPin.setAttribute('aria-label', 'אימות PIN');
+    const setPin = el('button', 'btn primary', 'שמור PIN');
+    setPin.type = 'button';
+    setPin.onclick = async () => {
+      const value = pin.value.trim();
+      if (!/^\\d{10}$/.test(value)) {
+        setStatus('יש לבחור PIN בן 10 ספרות בדיוק.', true);
+        pin.focus();
+        return;
+      }
+      if (value !== confirmPin.value.trim()) {
+        setStatus('קודי ה-PIN אינם תואמים.', true);
+        confirmPin.focus();
+        return;
+      }
+      setPin.disabled = true;
+      setStatus('שומר PIN בצורה מאובטחת…');
+      const { error } = await supabase.auth.updateUser({ password: value });
+      setPin.disabled = false;
+      if (error) showError(error, 'שמירת ה-PIN נכשלה.');
+      else {
+        pin.value = '';
+        confirmPin.value = '';
+        setStatus('ה-PIN נשמר. בפעם הבאה אפשר להתחבר באמצעותו.');
+      }
+    };
+    wrap.append(pin, confirmPin, setPin);
+    const logout = el('button', 'btn', 'התנתק'); logout.type = 'button';
+    logout.onclick = async () => { const { error } = await supabase.auth.signOut(); if (error) showError(error); };
+    wrap.appendChild(logout);
+  } else if (currentUser) {
+    wrap.appendChild(el('span', '', 'מחובר במצב צפייה בלבד.'));
     const logout = el('button', 'btn', 'התנתק'); logout.type = 'button';
     logout.onclick = async () => { const { error } = await supabase.auth.signOut(); if (error) showError(error); };
     wrap.appendChild(logout);
   } else {
-    wrap.appendChild(el('span', '', currentUser ? 'מחובר במצב צפייה בלבד.' : 'התחברות למנהל המערכת'));
-    const email = el('input'); email.type = 'email'; email.value = OWNER_EMAIL; email.readOnly = true; email.setAttribute('aria-label', 'כתובת דוא״ל');
-    const login = el('button', 'btn primary', 'שלח קישור התחברות'); login.type = 'button';
+    wrap.appendChild(el('span', '', 'כניסת מנהל באמצעות PIN'));
+    const pin = el('input');
+    pin.type = 'password';
+    pin.inputMode = 'numeric';
+    pin.autocomplete = 'current-password';
+    pin.placeholder = 'הזן PIN';
+    pin.maxLength = 10;
+    pin.setAttribute('aria-label', 'PIN');
+    const login = el('button', 'btn primary', 'התחבר'); login.type = 'button';
     login.onclick = async () => {
-      login.disabled = true; setStatus('שולח קישור התחברות לדוא״ל…');
-      const { error } = await supabase.auth.signInWithOtp({
+      const value = pin.value.trim();
+      if (!/^\\d{10}$/.test(value)) {
+        setStatus('יש להזין PIN בן 10 ספרות.', true);
+        pin.focus();
+        return;
+      }
+      login.disabled = true;
+      setStatus('בודק פרטי התחברות…');
+      const { error } = await supabase.auth.signInWithPassword({
         email: OWNER_EMAIL,
-        options: { emailRedirectTo: window.location.href, shouldCreateUser: true }
+        password: value
       });
       login.disabled = false;
-      if (error) showError(error, 'שליחת קישור ההתחברות נכשלה.');
-      else setStatus('נשלח קישור התחברות לתיבת הדוא״ל. פתח אותו באותו דפדפן.');
+      if (error) showError(error, 'ההתחברות נכשלה. בדוק את ה-PIN ונסה שוב.');
+      else { pin.value = ''; setStatus('התחברת בהצלחה.'); }
     };
-    wrap.append(email, login);
-    if (currentUser) {
-      const logout = el('button', 'btn', 'התנתק'); logout.type = 'button';
-      logout.onclick = async () => { const { error } = await supabase.auth.signOut(); if (error) showError(error); };
-      wrap.appendChild(logout);
-    }
+    pin.addEventListener('keydown', event => { if (event.key === 'Enter') login.click(); });
+    wrap.append(pin, login);
+
+    const emailLogin = el('button', 'btn', 'כניסה ראשונה / אין PIN? שלח קישור למייל');
+    emailLogin.type = 'button';
+    emailLogin.onclick = async () => {
+      emailLogin.disabled = true;
+      setStatus('שולח קישור התחברות לדוא״ל…');
+      const { error } = await supabase.auth.signInWithOtp({
+        email: OWNER_EMAIL,
+        options: {
+          emailRedirectTo: 'https://pixel-igmi.onrender.com/',
+          shouldCreateUser: true
+        }
+      });
+      emailLogin.disabled = false;
+      if (error) showError(error, 'שליחת קישור ההתחברות נכשלה.');
+      else setStatus('נשלח קישור התחברות. פתח אותו באותו דפדפן, ואז הגדר PIN.');
+    };
+    wrap.appendChild(emailLogin);
   }
   bar.appendChild(wrap);
 }
