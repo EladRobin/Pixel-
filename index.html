@@ -118,7 +118,7 @@ function buildAuth() {
     pin.type = 'password';
     pin.inputMode = 'numeric';
     pin.autocomplete = 'new-password';
-    pin.placeholder = 'PIN חדש – 10 ספרות';
+    pin.placeholder = 'PIN חדש – עד 10 ספרות';
     pin.maxLength = 10;
     pin.setAttribute('aria-label', 'PIN חדש');
     const confirmPin = el('input');
@@ -132,8 +132,8 @@ function buildAuth() {
     setPin.type = 'button';
     setPin.onclick = async () => {
       const value = pin.value.trim();
-      if (!/^\\d{10}$/.test(value)) {
-        setStatus('יש לבחור PIN בן 10 ספרות בדיוק.', true);
+      if (!/^\d{1,10}$/.test(value)) {
+        setStatus('יש לבחור PIN מספרי באורך של 1 עד 10 ספרות.', true);
         pin.focus();
         return;
       }
@@ -174,8 +174,8 @@ function buildAuth() {
     const login = el('button', 'btn primary', 'התחבר'); login.type = 'button';
     login.onclick = async () => {
       const value = pin.value.trim();
-      if (!/^\\d{10}$/.test(value)) {
-        setStatus('יש להזין PIN בן 10 ספרות.', true);
+      if (!/^\d{1,10}$/.test(value)) {
+        setStatus('יש להזין PIN מספרי באורך של 1 עד 10 ספרות.', true);
         pin.focus();
         return;
       }
