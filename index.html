@@ -49,6 +49,19 @@ function setStatus(message = '', error = false) {
   statusEl.textContent = message;
   statusEl.className = error ? 'status error' : 'status';
 }
+function addVisibilityToggle(input) {
+  const toggle = el('button', 'btn', 'הצג');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-label', 'הצג קוד');
+  toggle.onclick = () => {
+    const visible = input.type === 'password';
+    input.type = visible ? 'text' : 'password';
+    toggle.textContent = visible ? 'הסתר' : 'הצג';
+    toggle.setAttribute('aria-label', visible ? 'הסתר קוד' : 'הצג קוד');
+    input.focus();
+  };
+  return toggle;
+}
 function showError(error, fallback) {
   console.error(error);
   setStatus(fallback || error?.message || 'אירעה שגיאה. נסה שוב.', true);
@@ -153,7 +166,7 @@ function buildAuth() {
         setStatus('ה-PIN נשמר. בפעם הבאה אפשר להתחבר באמצעותו.');
       }
     };
-    wrap.append(pin, confirmPin, setPin);
+    wrap.append(pin, addVisibilityToggle(pin), confirmPin, addVisibilityToggle(confirmPin), setPin);
     const logout = el('button', 'btn', 'התנתק'); logout.type = 'button';
     logout.onclick = async () => { const { error } = await supabase.auth.signOut(); if (error) showError(error); };
     wrap.appendChild(logout);
@@ -190,7 +203,7 @@ function buildAuth() {
       else { pin.value = ''; setStatus('התחברת בהצלחה.'); }
     };
     pin.addEventListener('keydown', event => { if (event.key === 'Enter') login.click(); });
-    wrap.append(pin, login);
+    wrap.append(pin, addVisibilityToggle(pin), login);
 
     const emailLogin = el('button', 'btn', 'כניסה ראשונה / אין PIN? שלח קישור למייל');
     emailLogin.type = 'button';
