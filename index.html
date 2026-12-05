@@ -145,7 +145,7 @@ function buildAuth() {
     setPin.type = 'button';
     setPin.onclick = async () => {
       const value = pin.value.trim();
-      if (!/^\d{1,10}$/.test(value)) {
+      if (!/^[A-Za-z0-9]{1,10}$/.test(value)) {
         setStatus('יש לבחור PIN באורך של 1 עד 10 תווים באנגלית (אותיות או ספרות בלבד).', true);
         pin.focus();
         return;
@@ -187,7 +187,7 @@ function buildAuth() {
     const login = el('button', 'btn primary', 'התחבר'); login.type = 'button';
     login.onclick = async () => {
       const value = pin.value.trim();
-      if (!/^\d{1,10}$/.test(value)) {
+      if (!/^[A-Za-z0-9]{1,10}$/.test(value)) {
         setStatus('יש להזין PIN באורך של 1 עד 10 תווים באנגלית (אותיות או ספרות בלבד).', true);
         pin.focus();
         return;
