@@ -129,14 +129,14 @@ function buildAuth() {
     wrap.appendChild(el('span', '', 'מחובר כמנהל: ' + OWNER_EMAIL));
     const pin = el('input');
     pin.type = 'password';
-    pin.inputMode = 'numeric';
+    pin.inputMode = 'text';
     pin.autocomplete = 'new-password';
-    pin.placeholder = 'PIN חדש – עד 10 ספרות';
+    pin.placeholder = 'PIN חדש – 1 עד 10 אותיות או ספרות';
     pin.maxLength = 10;
     pin.setAttribute('aria-label', 'PIN חדש');
     const confirmPin = el('input');
     confirmPin.type = 'password';
-    confirmPin.inputMode = 'numeric';
+    confirmPin.inputMode = 'text';
     confirmPin.autocomplete = 'new-password';
     confirmPin.placeholder = 'אימות PIN';
     confirmPin.maxLength = 10;
@@ -146,7 +146,7 @@ function buildAuth() {
     setPin.onclick = async () => {
       const value = pin.value.trim();
       if (!/^\d{1,10}$/.test(value)) {
-        setStatus('יש לבחור PIN מספרי באורך של 1 עד 10 ספרות.', true);
+        setStatus('יש לבחור PIN באורך של 1 עד 10 תווים באנגלית (אותיות או ספרות בלבד).', true);
         pin.focus();
         return;
       }
@@ -179,7 +179,7 @@ function buildAuth() {
     wrap.appendChild(el('span', '', 'כניסת מנהל באמצעות PIN'));
     const pin = el('input');
     pin.type = 'password';
-    pin.inputMode = 'numeric';
+    pin.inputMode = 'text';
     pin.autocomplete = 'current-password';
     pin.placeholder = 'הזן PIN';
     pin.maxLength = 10;
@@ -188,7 +188,7 @@ function buildAuth() {
     login.onclick = async () => {
       const value = pin.value.trim();
       if (!/^\d{1,10}$/.test(value)) {
-        setStatus('יש להזין PIN מספרי באורך של 1 עד 10 ספרות.', true);
+        setStatus('יש להזין PIN באורך של 1 עד 10 תווים באנגלית (אותיות או ספרות בלבד).', true);
         pin.focus();
         return;
       }
