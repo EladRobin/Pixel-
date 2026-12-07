@@ -10,7 +10,7 @@
 :root[data-theme="dark"]{--bg:#12151b;--card:#1c212b;--text:#e8ecf3;--muted:#98a2b3;--line:#2e3542;--ok:#4cc27c;--okbg:#17352436;--off:#ef7a7a;--offbg:#3a1d1d;--accent:#6b9bff;color-scheme:dark}
 *{box-sizing:border-box}html{height:100%}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100%}
 main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}h1{font-size:1.5rem;margin:0}.sum{display:flex;gap:10px;flex-wrap:wrap}.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem}.pill b{font-size:1.05rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.name{font-weight:700;font-size:1.1rem}.cnt{color:var(--muted);font-size:.9rem}.cnt b{color:var(--ok);font-size:1.3rem}.cnt.zero b{color:var(--off)}.pcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.pc{width:38px;height:34px;border-radius:8px;border:1.5px solid var(--ok);background:var(--okbg);color:var(--ok);font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0}.pc.off{border-color:var(--off);background:var(--offbg);color:var(--off);text-decoration:line-through}.edit .pc{cursor:pointer}.legend{display:flex;gap:14px;color:var(--muted);font-size:.85rem;margin:0 0 14px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}button{font:inherit;cursor:pointer}.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:6px 11px;font-size:.85rem}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.danger{color:var(--off)}.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.msg{color:var(--muted);text-align:center;padding:40px 0}input{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}.add,.login{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.login{align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.login input{flex:1}.hint{font-size:.85rem;color:var(--muted);margin:0 0 14px}.stamp{color:var(--muted);font-size:.8rem;margin-top:16px;text-align:center}.status{font-size:.9rem;color:var(--muted);margin:0 0 12px}.status.error{color:var(--off)}
+.room-title{font-weight:700;font-size:1.05rem;margin:0 0 8px;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.name{font-weight:700;font-size:1.1rem}.cnt{color:var(--muted);font-size:.9rem}.cnt b{color:var(--ok);font-size:1.3rem}.cnt.zero b{color:var(--off)}.pcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.pc{width:38px;height:34px;border-radius:8px;border:1.5px solid var(--ok);background:var(--okbg);color:var(--ok);font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0}.pc.off{border-color:var(--off);background:var(--offbg);color:var(--off);text-decoration:line-through}.edit .pc{cursor:pointer}.legend{display:flex;gap:14px;color:var(--muted);font-size:.85rem;margin:0 0 14px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}button{font:inherit;cursor:pointer}.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:6px 11px;font-size:.85rem}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.danger{color:var(--off)}.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.msg{color:var(--muted);text-align:center;padding:40px 0}input{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}.add,.login{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.login{align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.login input{flex:1}.hint{font-size:.85rem;color:var(--muted);margin:0 0 14px}.stamp{color:var(--muted);font-size:.8rem;margin-top:16px;text-align:center}.status{font-size:.9rem;color:var(--muted);margin:0 0 12px}.status.error{color:var(--off)}
 </style>
 </head>
 <body>
@@ -88,6 +88,7 @@ function render() {
   rooms.forEach(r => {
     const act = r.pcs.filter(Boolean).length;
     const card = el('div', 'card' + (canEdit ? ' edit' : ''));
+    if (r.room_title) card.appendChild(el('div', 'room-title', r.room_title));
     const top = el('div', 'top');
     top.appendChild(el('span', 'name', r.name));
     const count = el('span', 'cnt' + (act === 0 ? ' zero' : ''));
@@ -104,6 +105,14 @@ function render() {
     card.appendChild(box);
     if (canEdit) {
       const tools = el('div', 'tools');
+      const editTitle = el('button', 'btn', 'ערוך שם חדר'); editTitle.type = 'button';
+      editTitle.onclick = async () => {
+        const value = prompt('הזן שם חדר:', r.room_title || '');
+        if (value === null) return;
+        const { error } = await supabase.from('rooms').update({ room_title: value.trim() }).eq('id', r.id);
+        if (error) showError(error, 'לא ניתן לשמור את שם החדר.');
+        else setStatus('שם החדר עודכן.');
+      };
       const plus = el('button', 'btn', '+ עמדה'); plus.type = 'button';
       plus.onclick = () => save(r, r.pcs.concat([true]));
       const minus = el('button', 'btn', '− עמדה'); minus.type = 'button';
@@ -114,7 +123,7 @@ function render() {
         const { error } = await supabase.from('rooms').delete().eq('id', r.id);
         if (error) showError(error, 'לא ניתן למחוק את הכיתה.');
       };
-      tools.append(plus, minus, del); card.appendChild(tools);
+      tools.append(editTitle, plus, minus, del); card.appendChild(tools);
     }
     grid.appendChild(card);
   });
@@ -230,23 +239,24 @@ function buildAdmin() {
   bar.textContent = '';
   if (!canEdit) return;
   const form = el('div', 'add');
-  const name = el('input'); name.placeholder = 'שם כיתה (למשל: כיתה 12)'; name.style.flex = '1';
+  const name = el('input'); name.placeholder = 'מספר חדר / כיתה (למשל: 100216)'; name.style.flex = '1';
+  const roomTitle = el('input'); roomTitle.placeholder = 'שם החדר (למשל: מעבדת מחשבים)'; roomTitle.style.flex = '1';
   const num = el('input'); num.type = 'number'; num.min = '0'; num.max = '60'; num.value = '10'; num.style.width = '90px'; num.title = 'מספר עמדות';
   const add = el('button', 'btn primary', 'הוסף כיתה'); add.type = 'button';
   add.onclick = async () => {
     const roomName = name.value.trim(); if (!roomName) { name.focus(); return; }
     const count = Math.max(0, Math.min(60, parseInt(num.value, 10) || 0));
     const pcs = Array.from({ length: count }, () => true);
-    const { error } = await supabase.from('rooms').insert({ id: 'r' + Date.now(), name: roomName, pcs });
+    const { error } = await supabase.from('rooms').insert({ id: 'r' + Date.now(), name: roomName, room_title: roomTitle.value.trim(), pcs });
     if (error) showError(error, 'לא ניתן להוסיף את הכיתה.');
-    else { name.value = ''; setStatus('הכיתה נוספה.'); }
+    else { name.value = ''; roomTitle.value = ''; setStatus('הכיתה נוספה.'); }
   };
-  form.append(name, num, add); bar.appendChild(form);
+  form.append(name, roomTitle, num, add); bar.appendChild(form);
 }
 async function loadRooms() {
-  const { data, error } = await supabase.from('rooms').select('id,name,pcs,created_at');
+  const { data, error } = await supabase.from('rooms').select('id,name,room_title,pcs,created_at');
   if (error) { showError(error, 'לא ניתן לטעון נתונים. בדוק את הגדרות Supabase.'); grid.textContent = 'שגיאה בטעינת הנתונים.'; return; }
-  rooms = (data || []).map(x => ({ id: x.id, name: String(x.name || x.id), pcs: Array.isArray(x.pcs) ? x.pcs.map(Boolean) : [] }))
+  rooms = (data || []).map(x => ({ id: x.id, name: String(x.name || x.id), room_title: String(x.room_title || ''), pcs: Array.isArray(x.pcs) ? x.pcs.map(Boolean) : [] }))
     .sort((a, b) => a.name.localeCompare(b.name, 'he', { numeric: true }));
   render();
 }
