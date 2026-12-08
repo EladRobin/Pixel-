@@ -89,7 +89,7 @@ function render() {
     const act = r.pcs.filter(Boolean).length;
     const card = el('div', 'card' + (canEdit ? ' edit' : ''));
     if (r.room_title) card.appendChild(el('div', 'room-title', r.room_title));
-    if (['1013', '1012', '1011', '1008'].includes(String(r.name).trim())) card.appendChild(el('div', 'room-tag', '📝 חדר היבחנות · iTest'));
+    if (['1013', '1012', '1011', '1008', '3302'].includes(String(r.name).trim())) card.appendChild(el('div', 'room-tag', '📝 חדר היבחנות · iTest'));
     const top = el('div', 'top');
     top.appendChild(el('span', 'name', r.name));
     const count = el('span', 'cnt' + (act === 0 ? ' zero' : ''));
