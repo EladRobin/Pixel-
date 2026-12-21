@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pixel</title>
+<title>computerRoom</title>
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--text:#1d2430;--muted:#6a7485;--line:#e1e5ec;--ok:#1f9d55;--okbg:#e3f6ea;--off:#d64545;--offbg:#fbe7e7;--accent:#2563eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151b;--card:#1c212b;--text:#e8ecf3;--muted:#98a2b3;--line:#2e3542;--ok:#4cc27c;--okbg:#17352436;--off:#ef7a7a;--offbg:#3a1d1d;--accent:#6b9bff;color-scheme:dark}}
@@ -16,7 +16,7 @@ main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}header{display:flex;f
 <body>
 <main>
 <header>
-<div><h1 dir="ltr">Pixel</h1><div style="color:var(--muted);font-size:.95rem;margin-top:2px">עמדות מחשב בכיתות: מי חי ומי כבר לא</div></div>
+<div><h1 dir="ltr">computerRoom</h1><div style="color:var(--muted);font-size:.95rem;margin-top:2px">עמדות מחשב בכיתות: מי חי ומי כבר לא</div></div>
 <div class="sum" id="sum"></div>
 </header>
 <p class="legend"><span><i class="dot" style="background:var(--ok)"></i>עמדה פעילה</span><span><i class="dot" style="background:var(--off)"></i>עמדה לא פעילה</span></p>
@@ -266,7 +266,7 @@ async function applyUser(session) {
   canEdit = (currentUser?.email || '').toLowerCase() === OWNER_EMAIL;
   buildAuth(); buildAdmin();
   if (!channel) {
-    channel = supabase.channel('pixel-rooms-changes')
+    channel = supabase.channel('computerRoom-rooms-changes')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'rooms' }, () => loadRooms())
       .subscribe();
   }
